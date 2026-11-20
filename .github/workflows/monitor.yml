@@ -1,0 +1,51 @@
+name: Dune IMAX screening monitor
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+      timezone: "Europe/Stockholm"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dune-imax-screening-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run screening monitor
+        env:
+          INTERNATIONAL_SHOWTIMES_API_KEY: ${{ secrets.INTERNATIONAL_SHOWTIMES_API_KEY }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          EMAIL_RECIPIENTS: ${{ secrets.EMAIL_RECIPIENTS }}
+          MONITOR_START_DATE: ${{ vars.MONITOR_START_DATE }}
+          MONITOR_END_DATE: ${{ vars.MONITOR_END_DATE }}
+        run: python monitor.py
+
+      - name: Commit updated screening state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen_showtimes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update seen showtime IDs"
+            git push
+          fi

@@ -1,0 +1,24 @@
+{
+  "country_code": "SE",
+  "movie": {
+    "title": "Dune: Part Three",
+    "tmdb_id": "1170608",
+    "international_showtimes_id": "256554"
+  },
+  "locations": {
+    "Stockholm": {
+      "city_id": "12223",
+      "cinema": {
+        "name": "Filmstaden Scandinavia",
+        "id": "66864"
+      }
+    },
+    "Uppsala": {
+      "city_id": "12225",
+      "cinema": {
+        "name": "Filmstaden LUXE Uppsala",
+        "id": "79881"
+      }
+    }
+  }
+}
