@@ -1,9 +1,6 @@
 name: Dune IMAX screening monitor
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
-      timezone: "Europe/Stockholm"
   workflow_dispatch:
 
 permissions:
